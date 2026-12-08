@@ -1,0 +1,29 @@
+# Environment variables & secrets
+.env
+*.key
+*.pem
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & test artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+
+# Raw dataset & oversized offline-only intermediates (>50MB / >100MB GitHub limit)
+data/zomato.csv
+data/processed/review_chunks.jsonl
+data/processed/reviews.csv
+
+# Legacy unused chroma folder if present
+chroma_db/
+
+# IDE & OS files
+.vscode/
+.DS_Store
+Thumbs.db

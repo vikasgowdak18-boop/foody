@@ -1,0 +1,9 @@
+{
+  "total_input_reviews": 144138,
+  "atomic_reviews_count": 143267,
+  "split_outlier_reviews_count": 870,
+  "skipped_empty_reviews": 1,
+  "total_chunks_created": 146081,
+  "max_chars": 1200,
+  "overlap": 150
+}

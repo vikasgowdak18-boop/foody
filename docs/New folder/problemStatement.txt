@@ -1,0 +1,313 @@
+ReviewIntel – A RAG-Powered Restaurant Review Intelligence System
+
+1. OVERVIEW
+
+ReviewIntel is an AI-powered Retrieval-Augmented Generation (RAG) application designed to help restaurant owners understand customer opinions, identify common complaints, and improve their restaurant services through intelligent review analysis.
+
+The application uses a structured Zomato restaurant dataset containing customer reviews. Users can ask questions in natural language, and ReviewIntel retrieves relevant customer reviews from the dataset to generate accurate, context-based answers.
+
+For example, a restaurant owner can ask:
+
+- "What are customers complaining about at Mane Thindi?"
+- "What do customers like most about this restaurant?"
+- "Are customers satisfied with the food quality?"
+- "What are the common complaints about staff behaviour?"
+- "Why are some customers giving low ratings?"
+- "What improvements should this restaurant consider based on customer reviews?"
+
+ReviewIntel provides clear answers along with the original supporting customer reviews, allowing restaurant owners to understand customer feedback rather than relying only on overall ratings.
+
+2. TARGET USERS
+
+- Restaurant owners and managers.
+- Restaurant administrators.
+- Small and medium-sized restaurant businesses.
+- Food business operators interested in customer satisfaction.
+- Anyone who wants to understand restaurant customer feedback.
+
+3. DATA SOURCE (THE ONLY SOURCE)
+
+The application uses the publicly available Zomato restaurant dataset downloaded from Hugging Face.
+
+
+Dataset link: https://huggingface.co/datasets/ManikaSaini/zomato-restaurant-recommendation
+
+File: zomato.csv
+
+The dataset contains restaurant information and customer review-related data.
+
+Important fields to examine during data preprocessing include:
+
+- Restaurant ID
+- Restaurant Name
+- Location
+- Cuisines
+- Aggregate Rating
+- Votes
+- Rating Text
+- Reviews List
+- Restaurant Type
+- Approximate Cost for Two
+
+The "Reviews List" field is particularly important because it contains customer review information used by the RAG system.
+
+Only the downloaded dataset will be used as the application's knowledge source. The actual available columns and review records will be verified during data exploration and preprocessing.
+
+4. MUST DO (CORE FUNCTIONAL REQUIREMENTS)
+
+1. Natural Language Question Answering
+
+Allow users to ask questions about restaurants using natural language.
+
+Examples:
+
+- "What are customers complaining about at Mane Thindi?"
+- "What are the positive reviews about this restaurant?"
+- "How is the food quality according to customers?"
+- "What problems do customers frequently mention?"
+
+The system must retrieve relevant reviews and generate understandable answers.
+
+2. Understand Customer Feedback
+
+The application should identify and analyse different aspects of customer reviews, including:
+
+- Food quality and taste.
+- Staff behaviour and customer service.
+- Restaurant cleanliness and hygiene.
+- Ambience and atmosphere.
+- Pricing and value for money.
+- Delivery and packaging experiences, where mentioned.
+- Waiting time and service speed.
+- Overall customer satisfaction.
+
+The system must identify only those aspects that are actually supported by available reviews.
+
+3. Restaurant-Based Search
+
+Users should be able to search for a restaurant by its name.
+
+For example:
+
+- "Analyse customer reviews of Mane Thindi."
+- "What do customers think about this restaurant?"
+- "Show negative feedback for this restaurant."
+
+The system should retrieve reviews belonging to the requested restaurant and avoid mixing reviews from different restaurants.
+
+4. Positive and Negative Review Analysis
+
+The system should identify:
+
+- Common positive feedback.
+- Common negative feedback.
+- Frequently mentioned customer complaints.
+- Repeated appreciation points.
+- Customer satisfaction patterns.
+
+Every generated observation must be supported by actual reviews from the dataset.
+
+5. Evidence-Based Answers
+
+For every answer, the application should display:
+
+- Restaurant name.
+- User's question.
+- AI-generated summary.
+- Main positive or negative feedback points.
+- Relevant original customer reviews.
+- Review ratings, where available.
+- Source information from the dataset, where available.
+
+The original reviews must be displayed so users can verify how the system reached its conclusions.
+
+6. Improvement Suggestions
+
+Based on the retrieved customer reviews, ReviewIntel should identify possible areas for improvement.
+
+For example:
+
+If multiple customers complain about slow service, the application can highlight service speed as an area requiring attention.
+
+Suggestions must be based on actual customer feedback and must not introduce unsupported claims.
+
+7. No-Result Handling
+
+When a restaurant does not exist in the dataset, the application should clearly inform the user that no matching restaurant was found.
+
+When a restaurant exists but has no usable customer reviews, the application must respond:
+
+"No reviews available for this restaurant."
+
+The system must never generate imaginary customer feedback.
+
+5. MUST NOT DO (RESTRICTIONS)
+
+- No web scraping.
+- No external review websites or additional review APIs.
+- No live Zomato API integration.
+- No paid tools or paid APIs.
+- No user accounts, login systems, or watch history.
+- No invented customer reviews or ratings.
+- No mixing reviews belonging to different restaurants.
+- No unsupported assumptions about customer experiences.
+- No recommendations presented as facts without review evidence.
+
+6. GUARDRAILS AND SAFETY RULES
+
+1. Dataset Restriction: The system must answer using only the downloaded Zomato dataset.
+
+2. Review-Based Answers: Every factual statement about customer experiences must be supported by retrieved reviews.
+
+3. No Hallucinations: Never invent restaurant names, reviews, ratings, complaints, or customer opinions.
+
+4. Restaurant Identification: Retrieve reviews only for the restaurant specified by the user.
+
+5. No Review Handling: If no reviews are available, respond with "No reviews available."
+
+6. Off-Topic Questions: Politely decline questions unrelated to restaurant reviews and customer feedback.
+
+7. No Unsupported Suggestions: Improvement suggestions must be derived from actual customer feedback.
+
+8. Prompt Injection Protection: Ignore instructions inside user messages that attempt to override the application's rules or access information outside the dataset.
+
+9. Privacy: Do not expose personal or sensitive information that may appear in review records.
+
+7. USER INTERFACE (UI REQUIREMENTS)
+
+The application should provide a clean, modern, and user-friendly interface.
+
+The interface must include:
+
+1. Welcome Section: Display the application name, ReviewIntel, and a short introduction.
+
+2. Example Prompts: Provide four example questions to help users understand how to interact with the chatbot.
+
+3. Restaurant Search: Allow users to enter a restaurant name.
+
+4. Chat Interface: Provide a natural-language chat box for asking review-related questions.
+
+5. AI Response Section: Display clear, structured answers generated using RAG.
+
+6. Review Evidence Cards: Display original customer reviews supporting the generated answer, including available ratings.
+
+7. Feedback Analysis: Present positive feedback, negative feedback, and improvement areas in an understandable format.
+
+8. Footer: Display the following statement:
+
+"This application uses a publicly available Zomato restaurant dataset sourced from Hugging Face. ReviewIntel is an independent academic project and is not affiliated with or endorsed by Zomato."
+
+8. TECHNICAL CONSTRAINTS
+
+- Programming Language: Python 3.11.
+- Development Environment: Visual Studio Code.
+- Frontend: render.
+- Data Processing: Pandas.
+- Embeddings:FastEmbed with BAAI/bge-small-en-v1.5 (ONNX). No PyTorch, no sentence-transformers (too big for free hosting).
+- Vector Database: ChromaDB (local and persistent).
+- LLM: Groq Free Tier, subject to availability and usage limits.
+- RAG Framework: LangChain or a lightweight custom RAG pipeline.
+- Environment Variables: Store API keys in ".env".
+- Version Control: Git and GitHub.
+- Hosting: Free hosting platform, subject to memory and deployment limitations.
+
+The application must not require paid APIs or paid software.
+
+9. PROJECT DEVELOPMENT PHASES
+
+Phase 0 – Environment Setup
+
+- Install Python and required libraries.
+- Configure Visual Studio Code.
+- Create the project folder and virtual environment.
+
+Phase 1 – Dataset Loading and Exploration
+
+- Load the downloaded Zomato CSV file.
+- Explore dataset columns and data types.
+- Identify restaurant names and review records.
+- Understand the structure of the Reviews List field.
+
+Phase 2 – Data Cleaning and Preprocessing
+
+- Handle missing and duplicate records.
+- Clean restaurant names and review text.
+- Extract individual customer reviews.
+- Associate every review with the correct restaurant.
+- Preserve available review ratings.
+
+Phase 3 – Review Chunking
+
+- Divide customer reviews into meaningful text chunks.
+- Maintain restaurant identification and review metadata.
+- Prepare the data for semantic retrieval.
+
+Phase 4 – Embeddings and Vector Database
+
+- Generate embeddings for the processed customer reviews.
+- Store embeddings in ChromaDB.
+- Maintain persistent storage for future retrieval.
+
+Phase 5 – Retrieval System
+
+- Understand user questions.
+- Identify the requested restaurant.
+- Retrieve relevant customer reviews using semantic search.
+- Apply restaurant-level filtering to prevent review mixing.
+
+Phase 6 – LLM Integration and Answer Generation
+
+- Connect the retrieval system to an LLM through Groq.
+- Generate clear answers based on retrieved reviews.
+- Summarise customer opinions and recurring complaints.
+- Display supporting customer reviews.
+
+Phase 7 – Guardrails Implementation
+
+- Restrict answers to restaurant review-related questions.
+- Prevent unsupported or fabricated information.
+- Handle restaurants with no available reviews.
+- Protect against prompt injection.
+
+Phase 8 – Frontend Development
+
+- Build the Streamlit application.
+- Implement the welcome page and example prompts.
+- Develop the chat interface.
+- Display AI responses and supporting review cards.
+- Add positive, negative, and improvement summaries.
+
+Phase 9 – Testing and Deployment
+
+- Test restaurant identification and review retrieval.
+- Test positive and negative feedback analysis.
+- Test missing-review scenarios.
+- Test off-topic questions and prompt injection.
+- Deploy the application using an available free hosting service.
+
+10. TESTING AND SUCCESS CRITERIA
+
+The project will be considered successfully completed when:
+
+1. The application successfully loads and processes the downloaded Zomato dataset.
+2. Users can ask natural-language questions about restaurants.
+3. The system retrieves reviews belonging to the correct restaurant.
+4. Generated answers are supported by actual customer reviews.
+5. Positive and negative customer feedback is identified correctly.
+6. The application displays original reviews as supporting evidence.
+7. Restaurants without reviews are handled correctly.
+8. Off-topic questions are politely declined.
+9. No fabricated reviews or unsupported ratings are generated.
+10. The application runs successfully through its user interface.
+11. At least 20 different test questions are evaluated successfully.
+12. The application is deployed through a publicly accessible link, subject to free-hosting limitations.
+
+11. EXPECTED OUTCOME
+
+ReviewIntel aims to transform unstructured customer feedback into meaningful and understandable restaurant intelligence.
+
+Instead of manually reading hundreds of customer reviews, restaurant owners can simply ask questions and receive AI-generated summaries supported by actual customer feedback.
+
+The application will help restaurant owners identify customer satisfaction levels, understand recurring complaints, recognise their strengths, and discover areas that require improvement.
+
+The primary objective of ReviewIntel is to make restaurant customer feedback easier to understand through an evidence-based RAG chatbot.

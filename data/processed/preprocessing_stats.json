@@ -1,0 +1,24 @@
+{
+  "original_dataset_rows": 51717,
+  "exact_duplicate_rows_removed": 0,
+  "multi_row_restaurant_listings_consolidated": 39580,
+  "unique_restaurants_count": 12137,
+  "unique_restaurant_names_count": 8743,
+  "restaurants_with_reviews": 9834,
+  "restaurants_with_zero_reviews": 2303,
+  "rows_with_empty_reviews_list": 7595,
+  "total_raw_review_tuples_seen": 1320051,
+  "parse_errors": 0,
+  "empty_or_invalid_reviews_removed": 2371,
+  "duplicate_reviews_removed": 1173542,
+  "final_extracted_reviews_count": 144138,
+  "original_null_counts": {
+    "rate": 7775,
+    "phone": 1208,
+    "location": 21,
+    "rest_type": 227,
+    "dish_liked": 28078,
+    "cuisines": 45,
+    "approx_cost(for two people)": 346
+  }
+}
