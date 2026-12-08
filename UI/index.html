@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ReviewIntel – Restaurant Review Insights</title>
+  <title>ReviewIntel – Restaurant Review Intelligence</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -10,114 +10,52 @@ globalThis.tailwind.config = {
   theme: {
     extend: {
       colors: {
-        'terracotta': '#C2410C',
-        'on-terracotta': '#FFFFFF',
-        'terracotta-tint': '#FFEDE8',
-        'on-terracotta-tint': '#5D1800',
-        'amber-accent': '#D97706',
-        'on-amber-accent': '#2A2A2A',
-        'warm-ivory': '#FAF8F5',
-        'warm-stone': '#E6E2DC',
-        'charcoal': '#181615',
-        'muted-slate': '#6B655E',
+        'navy': '#0F172A',
+        'navy-soft': '#1E293B',
+        'navy-border': '#334155',
+        'canvas': '#F8FAFC',
+        'canvas-warm': '#FFFBF5',
+        'card-border': '#E2E8F0',
+        'zomato': '#E23744',
+        'zomato-dark': '#C81E2B',
+        'coral-orange': '#F97316',
+        'coral-tint': '#FFF1F2',
+        'slate-text': '#475569',
         'positive': '#059669',
         'positive-surface': '#ECFDF5',
-        'on-positive-surface': '#065F46',
+        'on-positive': '#065F46',
         'positive-border': '#A7F3D0',
         'negative': '#DC2626',
         'negative-surface': '#FEF2F2',
-        'on-negative-surface': '#991B1B',
+        'on-negative': '#991B1B',
         'negative-border': '#FECACA',
         'improvement': '#1D4ED8',
         'improvement-surface': '#EFF6FF',
-        'on-improvement-surface': '#1E40AF',
+        'on-improvement': '#1E40AF',
         'improvement-border': '#BFDBFE',
         'warning': '#B45309',
         'warning-surface': '#FFFBEB',
-        'on-warning-surface': '#78350F',
+        'on-warning': '#78350F',
         'warning-border': '#FDE68A',
-        'light-primary': '#C2410C',
-        'light-on-primary': '#FFFFFF',
-        'light-primary-container': '#FFEDE8',
-        'light-on-primary-container': '#5D1800',
-        'light-secondary': '#D97706',
-        'light-on-secondary': '#2A2A2A',
-        'light-secondary-container': '#FFEDE3',
-        'light-on-secondary-container': '#4D2600',
-        'light-surface': '#FAF8F5',
-        'light-surface-container-lowest': '#FFFFFF',
-        'light-surface-container-low': '#F5F2EC',
-        'light-surface-container': '#EFECE4',
-        'light-on-surface': '#181615',
-        'light-on-surface-variant': '#6B655E',
-        'light-outline': '#E6E2DC',
-        'light-outline-variant': '#D4CFC7',
-        'light-error': '#DC2626',
-        'light-on-error': '#FFFFFF',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '10px',
-        'md': '12px',
-        'lg': '16px',
-        'xl': '20px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '40px',
-        'page-margin': '24px',
       },
       fontFamily: {
         'display': ['"Plus Jakarta Sans"', 'sans-serif'],
         'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
-        'metric': ['"Plus Jakarta Sans"', 'sans-serif'],
         'body': ['"Inter"', 'sans-serif'],
-        'label': ['"Inter"', 'sans-serif'],
         'mono': ['"JetBrains Mono"', 'monospace'],
       },
-      fontSize: {
-        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
-        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
-        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
-        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
-        'metric-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
-        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
-        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
-        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
-        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
-        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '150ms',
-        'surface-enter': '220ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      boxShadow: {
+        'saas': '0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.08)',
+        'saas-hover': '0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -8px rgba(15, 23, 42, 0.12)',
       },
     },
   },
 };
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+    .material-symbols-outlined {
       display: inline-block;
       width: 1em;
       height: 1em;
@@ -128,280 +66,348 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       direction: ltr;
       vertical-align: middle;
     }
+
     @keyframes shimmer {
       0% { background-position: -400px 0; }
       100% { background-position: 400px 0; }
     }
     .skeleton-shimmer {
-      background: linear-gradient(90deg, #EFECE4 25%, #F5F2EC 50%, #EFECE4 75%);
+      background: linear-gradient(90deg, #E2E8F0 25%, #F1F5F9 50%, #E2E8F0 75%);
       background-size: 800px 100%;
       animation: shimmer 1.6s infinite linear;
     }
+
     @keyframes spin-slow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
-    .spinner-rotate {
-      animation: spin-slow 1s linear infinite;
+    .spinner-rotate { animation: spin-slow 1s linear infinite; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(8px, -12px, 0) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(-8px, 10px, 0) rotate(-4deg); }
+    }
+    .hero-float-1 { animation: floatSlow 14s ease-in-out infinite; will-change: transform; }
+    .hero-float-2 { animation: floatReverse 18s ease-in-out infinite; will-change: transform; }
+
+    .saas-card {
+      transition: transform 180ms ease-out, box-shadow 180ms ease-out, border-color 180ms ease-out;
+    }
+    .saas-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06), 0 16px 32px -8px rgba(15, 23, 42, 0.12);
+      border-color: #CBD5E1;
+    }
+
+    .saas-btn {
+      transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out;
+    }
+    .saas-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px -4px rgba(226, 55, 68, 0.42);
+    }
+
+    .prompt-chip {
+      transition: transform 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out, color 150ms ease-out;
+    }
+    .prompt-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-float-1, .hero-float-2, .spinner-rotate, .skeleton-shimmer {
+        animation: none !important;
+      }
+      .saas-card, .saas-btn, .prompt-chip {
+        transition: none !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[1024px] flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+<body class="bg-gradient-to-b from-canvas-warm via-canvas to-canvas text-navy font-body antialiased min-h-screen flex flex-col">
 
-    <!-- 1. STICKY TOP HEADER -->
-    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-warm-stone">
-      <div class="max-w-6xl mx-auto px-gutter-md md:px-page-margin py-3.5 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-md bg-terracotta-tint border border-warm-stone flex items-center justify-center shrink-0" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M12 2.5L14.2 7.8L19.5 10L14.2 12.2L12 17.5L9.8 12.2L4.5 10L9.8 7.8L12 2.5Z" fill="#C2410C"></path>
-              <rect x="5" y="19" width="14" height="2.2" rx="1.1" fill="#D97706"></rect>
-            </svg>
-          </div>
-          <div class="flex flex-col">
-            <span class="font-headline text-headline-md text-charcoal leading-tight" data-design-text-token="headline-md">ReviewIntel</span>
-            <span class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">AI-Powered Restaurant Review Intelligence System</span>
-          </div>
+  <!-- 1. GLASSMORPHIC DARK NAVY TOP NAVBAR -->
+  <header class="sticky top-0 z-40 bg-navy/95 backdrop-blur-md border-b border-navy-border text-white">
+    <div class="max-w-6xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-zomato to-coral-orange flex items-center justify-center shadow-sm shrink-0" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L14.8 8.5L21.5 11.2L14.8 14L12 20.5L9.2 14L2.5 11.2L9.2 8.5L12 2Z"/>
+          </svg>
         </div>
-
-        <div class="hidden sm:flex items-center gap-2">
-          <span data-component-id="badge-header-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-surface-container-low text-charcoal border border-warm-stone font-label text-label-md">
-            <span class="inline-block w-2 h-2 rounded-full bg-positive" aria-hidden="true"></span>
-            <span data-design-text-token="label-md">RAG Pipeline · ChromaDB Isolated</span>
-          </span>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-display text-lg font-extrabold tracking-tight text-white">ReviewIntel</span>
+          <span class="hidden md:inline-block text-xs font-medium text-slate-400">for Restaurants</span>
         </div>
       </div>
-    </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex items-center gap-3">
+        <span id="connection-pill" role="status" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-soft border border-navy-border text-xs font-medium text-slate-200">
+          <span id="connection-dot" class="w-2 h-2 rounded-full bg-positive" aria-hidden="true"></span>
+          <span id="connection-text">ChromaDB · RAG Ready</span>
+        </span>
+      </div>
+    </div>
+  </header>
 
-      <!-- HERO WELCOME SECTION -->
-      <section aria-labelledby="welcome-heading" class="flex flex-col gap-gutter-sm max-w-3xl">
-        <h1 id="welcome-heading" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-md" class="font-display text-display-md-mobile md:text-display-md text-charcoal text-balance">ReviewIntel – Restaurant Review Insights</h1>
-        <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-muted-slate text-pretty">Understand customer opinions, recurring complaints, and strengths from Zomato reviews without manually reading hundreds of entries.</p>
-      </section>
+  <!-- 2. LAYERED DARK NAVY HERO BANNER WITH VISIBLE HOSPITALITY & ANALYTICS SVGS -->
+  <section class="relative bg-navy text-white overflow-hidden border-b border-navy-border">
+    <!-- Crisp Floating Decorative Accents (0.15 - 0.25 opacity) -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden" aria-hidden="true">
+      <!-- Coffee Cup -->
+      <svg class="hero-float-1 absolute top-5 right-[6%] w-24 h-24 md:w-28 md:h-28 text-coral-orange opacity-20" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 26h28v16a12 12 0 0 1-12 12h-4a12 12 0 0 1-12-12V26z"/>
+        <path d="M42 30h5a5 5 0 0 1 0 10h-5"/>
+        <path d="M10 54h36"/>
+        <path d="M22 18c0-3 3-4 3-7"/>
+        <path d="M30 18c0-3 3-4 3-7"/>
+      </svg>
 
-      <!-- 2. RESTAURANT SEARCH & QUESTION WORKSPACE -->
-      <section aria-label="Restaurant Search and Question Workspace" class="flex flex-col gap-gutter-md">
-        <div class="bg-light-surface-container-lowest border border-warm-stone rounded-lg p-gutter-md md:p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+      <!-- Chef Hat -->
+      <svg class="hero-float-2 hidden sm:block absolute bottom-4 right-[20%] w-20 h-20 md:w-24 md:h-24 text-slate-300 opacity-20" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 36h28v12H18z"/>
+        <path d="M18 36c-5 0-8-4-8-9a9 9 0 0 1 11-8.7A11 11 0 0 1 43 18.3 9 9 0 0 1 54 27c0 5-3 9-8 9"/>
+        <path d="M24 42v6M32 42v6M40 42v6"/>
+      </svg>
 
-          <!-- Row 1: Target Restaurant Selector + Custom Fuzzy Search -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
-            <div class="flex flex-col gap-1.5 relative" id="dropdown-wrapper">
-              <label for="restaurant-dropdown-btn" class="font-label text-label-md text-charcoal" data-design-text-token="label-md">
-                Target Restaurant Selector
-              </label>
-              <button id="restaurant-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2 rounded-md border border-warm-stone bg-light-surface-container-lowest px-3.5 py-2.5 text-left font-body text-body-md text-charcoal hover:border-terracotta focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change ease-state-change cursor-pointer">
-                <span id="selected-restaurant-label" class="truncate" data-design-text-token="body-md">Mane Thindi — Banashankari (3.7/5, 52 reviews)</span>
-                <span class="material-symbols-outlined text-muted-slate text-title-md shrink-0" aria-hidden="true">expand_more</span>
-              </button>
+      <!-- Dining Plate & Analytics Sparkline -->
+      <svg class="hero-float-1 hidden lg:block absolute top-6 right-[32%] w-20 h-20 text-amber-400 opacity-20" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="32" cy="32" r="20"/>
+        <polyline points="20 36 27 29 33 34 44 23"/>
+        <circle cx="44" cy="23" r="2" fill="currentColor"/>
+      </svg>
+    </div>
 
-              <div id="restaurant-dropdown-menu" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1 z-20 bg-light-surface-container-lowest border border-warm-stone rounded-md shadow-lg p-2 flex flex-col gap-1">
-                <div class="relative flex items-center mb-1">
-                  <span class="material-symbols-outlined absolute left-2.5 text-muted-slate text-body-md pointer-events-none" aria-hidden="true">search</span>
-                  <input id="dropdown-filter-input" type="text" placeholder="Filter restaurants..." class="w-full rounded-sm border border-warm-stone bg-light-surface pl-8 pr-3 py-1.5 font-body text-body-sm text-charcoal placeholder:text-muted-slate focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none">
-                </div>
-                <div id="dropdown-options" class="flex flex-col gap-0.5 max-h-52 overflow-y-auto">
-                  <button type="button" data-restaurant-id="mane-thindi-936e464515" data-name="Mane Thindi" data-location="Banashankari" data-cuisines="South Indian" data-rating="3.7/5" data-reviews="52" class="dropdown-option w-full text-left px-3 py-2 rounded-sm font-body text-body-sm bg-terracotta-tint text-on-terracotta-tint font-medium cursor-pointer">
-                    Mane Thindi — Banashankari (3.7/5, 52 reviews)
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
-              <span class="font-label text-label-md text-charcoal" data-design-text-token="label-md">Custom Restaurant Name (Fuzzy / Auto-Detect)</span>
-              <input id="custom-restaurant-input" type="text" placeholder="Or type restaurant name (e.g., Mane Thindi, Jalsa)..." aria-describedby="custom-restaurant-hint" class="w-full rounded-md border border-warm-stone bg-light-surface-container-lowest px-3.5 py-2.5 font-body text-body-md text-charcoal placeholder:text-muted-slate focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none">
-              <span id="custom-restaurant-hint" class="font-body text-body-sm text-muted-slate" data-design-text-token="body-sm">Auto-detects exact or fuzzy branch matches from the dataset.</span>
-            </label>
-          </div>
-
-          <!-- Row 2: Natural-Language Question Box + Analyze Reviews CTA -->
-          <form id="analyze-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm">
-            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col gap-1.5">
-              <span class="font-label text-label-md text-charcoal" data-design-text-token="label-md">Natural-Language Question</span>
-              <div class="relative flex items-center">
-                <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-muted-slate text-title-md pointer-events-none">search</span>
-                <input id="question-input" type="text" value="What are customers complaining about?" placeholder="Ask a question about restaurant reviews (e.g., What are customers complaining about at Mane Thindi?)..." class="w-full rounded-md border border-warm-stone bg-light-surface-container-lowest pl-10 pr-4 py-3 font-body text-body-md text-charcoal placeholder:text-muted-slate focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none">
-              </div>
-            </label>
-
-            <button id="analyze-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-terracotta text-on-terracotta hover:bg-light-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change cursor-pointer shrink-0">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
-              <span class="font-label text-label-lg" data-design-text-token="label-lg">Analyze Reviews</span>
-            </button>
-          </form>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 md:px-6 pt-8 pb-16 md:pt-10 md:pb-20">
+      <div class="max-w-2xl flex flex-col gap-3">
+        <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-orange-300">
+          <span class="material-symbols-outlined text-sm text-coral-orange" aria-hidden="true">analytics</span>
+          <span>Zomato Review Intelligence · Evidence-Grounded RAG</span>
         </div>
-
-        <!-- 4 Clickable Example Question Pills -->
-        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Example Questions">
-          <span class="font-label text-label-md text-muted-slate mr-1" data-design-text-token="label-md">Try asking:</span>
-          <button type="button" data-question="What are customers complaining about?" data-component-id="button-pill-active" data-component-type="button" data-component-variant="primary" class="example-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta-tint border border-terracotta text-on-terracotta-tint hover:bg-terracotta-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change ease-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-body-sm text-terracotta" aria-hidden="true">chat_bubble_outline</span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">What are customers complaining about?</span>
-          </button>
-
-          <button type="button" data-question="What do customers like most?" data-component-id="button-pill-secondary" data-component-type="button" data-component-variant="secondary" class="example-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-warm-stone text-charcoal hover:border-terracotta hover:bg-terracotta-tint hover:text-on-terracotta-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change ease-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-body-sm text-terracotta" aria-hidden="true">thumb_up</span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">What do customers like most?</span>
-          </button>
-
-          <button type="button" data-question="How is the food quality and taste?" data-component-id="button-pill-secondary" data-component-type="button" data-component-variant="secondary" class="example-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-warm-stone text-charcoal hover:border-terracotta hover:bg-terracotta-tint hover:text-on-terracotta-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change ease-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-body-sm text-terracotta" aria-hidden="true">restaurant</span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">How is the food quality and taste?</span>
-          </button>
-
-          <button type="button" data-question="What improvements should this restaurant consider?" data-component-id="button-pill-secondary" data-component-type="button" data-component-variant="secondary" class="example-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-warm-stone text-charcoal hover:border-terracotta hover:bg-terracotta-tint hover:text-on-terracotta-tint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change ease-state-change cursor-pointer">
-            <span class="material-symbols-outlined text-body-sm text-terracotta" aria-hidden="true">lightbulb</span>
-            <span class="font-label text-label-sm" data-design-text-token="label-sm">What improvements should this restaurant consider?</span>
-          </button>
-        </div>
-      </section>
-
-      <!-- LIVE STATUS BANNER (Loading / Error / No Reviews / Ambiguous / Guardrail) -->
-      <section id="live-status-banner" class="hidden" aria-live="polite"></section>
-
-      <!-- 3. ACTIVE RESTAURANT CONTEXT STRIP -->
-      <section id="context-strip" aria-label="Active Restaurant Context" class="bg-light-surface-container-lowest border border-warm-stone rounded-lg px-5 py-4 flex flex-wrap items-center justify-between gap-4">
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <div class="flex items-center gap-2.5">
-            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Active restaurant context" class="inline-block w-2.5 h-2.5 rounded-full bg-positive shrink-0"></span>
-            <div class="flex flex-col">
-              <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Restaurant Name</span>
-              <span id="ctx-name" class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">Mane Thindi</span>
-            </div>
-          </div>
-
-          <div class="h-8 w-px bg-warm-stone hidden sm:block" aria-hidden="true"></div>
-
-          <div class="flex flex-col">
-            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Location</span>
-            <span id="ctx-location" class="font-title text-title-md text-charcoal" data-design-text-token="title-md">Banashankari</span>
-          </div>
-
-          <div class="h-8 w-px bg-warm-stone hidden sm:block" aria-hidden="true"></div>
-
-          <div class="flex flex-col">
-            <span class="font-label text-label-sm text-muted-slate" data-design-text-token="label-sm">Cuisines</span>
-            <span id="ctx-cuisines" class="font-title text-title-md text-charcoal" data-design-text-token="title-md">South Indian</span>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2.5">
-          <span data-component-id="badge-rating-aggregate" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-terracotta-tint text-on-terracotta-tint border border-warm-stone font-mono text-mono-md tabular-nums">
-            <span class="material-symbols-outlined text-body-md text-terracotta" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
-            <span id="ctx-rating" data-design-text-token="mono-md">3.7/5</span>
-          </span>
-
-          <span data-component-id="badge-reviews-count" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low text-charcoal border border-warm-stone font-mono text-mono-md tabular-nums">
-            <span class="material-symbols-outlined text-body-md text-muted-slate" aria-hidden="true">reviews</span>
-            <span id="ctx-reviews-count" data-design-text-token="mono-md">52 reviews</span>
-          </span>
-        </div>
-      </section>
-
-      <!-- 4. AI-GENERATED INSIGHTS PANEL (Bento Panel) -->
-      <section id="insights-section" aria-labelledby="insights-heading" class="flex flex-col gap-gutter-md">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-col gap-1">
-            <h2 id="insights-heading" class="font-headline text-headline-lg text-charcoal" data-design-text-token="headline-lg">
-              AI-Generated Insights
-            </h2>
-            <p id="active-question-quote" class="font-body text-body-md text-muted-slate" data-design-text-token="body-md">
-              “What are customers complaining about?”
-            </p>
-          </div>
-
-          <span data-component-id="badge-grounded-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-positive-surface text-on-positive-surface border border-positive-border font-label text-label-md">
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
-            <span id="grounded-pill" data-design-text-token="label-md">Grounded in 5 Retrieved Reviews</span>
-          </span>
-        </div>
-
-        <!-- Bento Grid: Summary full-width top + 3 semantic columns below -->
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-md items-stretch">
-
-          <article data-component-id="card-insight-summary" data-component-type="card" data-component-variant="elevated" class="lg:col-span-3 bg-light-surface-container-lowest border border-warm-stone rounded-lg p-gutter-lg flex flex-col gap-3 shadow-sm">
-            <header class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-terracotta text-title-md" aria-hidden="true">summarize</span>
-              <h3 class="font-title text-title-md text-charcoal" data-design-text-token="title-md">Summary</h3>
-            </header>
-            <p id="insight-summary" class="font-body text-body-lg text-charcoal leading-relaxed text-pretty" data-design-text-token="body-lg">
-              Select a restaurant and click “Analyze Reviews” to generate live evidence-based insights from ChromaDB and Groq.
-            </p>
-          </article>
-
-          <article data-component-id="card-insight-positive" data-component-type="card" data-component-variant="action" class="h-full bg-positive-surface border border-positive-border rounded-lg p-gutter-md flex flex-col gap-3">
-            <header class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-positive text-title-md" aria-hidden="true">check_circle</span>
-              <h3 class="font-title text-title-md text-on-positive-surface" data-design-text-token="title-md">Positive Feedback</h3>
-            </header>
-            <div id="insight-positive" class="font-body text-body-md text-on-positive-surface">
-              <p class="font-body text-body-md text-on-positive-surface" data-design-text-token="body-md">
-                Positive highlights supported by retrieved reviews will appear here.
-              </p>
-            </div>
-          </article>
-
-          <article data-component-id="card-insight-negative" data-component-type="card" data-component-variant="action" class="h-full bg-negative-surface border border-negative-border rounded-lg p-gutter-md flex flex-col gap-3">
-            <header class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-negative text-title-md" aria-hidden="true">error_outline</span>
-              <h3 class="font-title text-title-md text-on-negative-surface" data-design-text-token="title-md">Negative Feedback &amp; Common Complaints</h3>
-            </header>
-            <div id="insight-negative" class="font-body text-body-md text-on-negative-surface">
-              <p class="font-body text-body-md text-on-negative-surface" data-design-text-token="body-md">
-                Recurring complaints supported by retrieved reviews will appear here.
-              </p>
-            </div>
-          </article>
-
-          <article data-component-id="card-insight-improvement" data-component-type="card" data-component-variant="action" class="h-full bg-improvement-surface border border-improvement-border rounded-lg p-gutter-md flex flex-col gap-3">
-            <header class="flex items-center gap-2">
-              <span class="material-symbols-outlined text-improvement text-title-md" aria-hidden="true">tips_and_updates</span>
-              <h3 class="font-title text-title-md text-on-improvement-surface" data-design-text-token="title-md">Suggested Improvements</h3>
-            </header>
-            <div id="insight-improvements" class="font-body text-body-md text-on-improvement-surface">
-              <p class="font-body text-body-md text-on-improvement-surface" data-design-text-token="body-md">
-                Actionable improvements derived from customer complaints will appear here.
-              </p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <!-- 5. SUPPORTING REVIEW EVIDENCE CARDS -->
-      <section id="evidence-section" aria-labelledby="evidence-heading" class="flex flex-col gap-gutter-md">
-        <div class="flex flex-col gap-1">
-          <h2 id="evidence-heading" class="font-headline text-headline-md text-charcoal" data-design-text-token="headline-md">
-            Supporting Review Evidence Cards
-          </h2>
-          <p class="font-body text-body-md text-muted-slate" data-design-text-token="body-md">
-            Original customer reviews retrieved from ChromaDB · Strictly isolated per restaurant
-          </p>
-        </div>
-
-        <div id="evidence-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
-        </div>
-      </section>
-
-    </main>
-
-    <!-- 7. REQUIRED FOOTER -->
-    <footer class="border-t border-warm-stone bg-light-surface-container-lowest py-6 px-gutter-md">
-      <div class="max-w-4xl mx-auto text-center">
-        <p class="font-body text-body-sm text-muted-slate text-pretty" data-design-text-token="body-sm">
-          This application uses a publicly available Zomato restaurant dataset sourced from Hugging Face. ReviewIntel is an independent academic project and is not affiliated with or endorsed by Zomato.
+        <h1 class="font-display text-3xl md:text-4xl font-extrabold tracking-tight text-white text-balance">
+          Restaurant Review Insights, Verified by Real Feedback.
+        </h1>
+        <p class="font-body text-sm md:text-base text-slate-300 leading-relaxed text-pretty">
+          Query customer sentiment, recurring complaints, and actionable improvements across Zomato restaurants—strictly isolated per restaurant and backed by original review evidence.
         </p>
       </div>
-    </footer>
+    </div>
+  </section>
 
-  </div>
+  <!-- MAIN WORKSPACE (OVERLAPPING HERO LAYER) -->
+  <main class="relative z-20 flex-1 max-w-6xl w-full mx-auto px-4 md:px-6 -mt-10 pb-14 flex flex-col gap-8">
+
+    <!-- 3. ELEVATED QUERY COMMAND WORKSPACE -->
+    <section aria-label="Restaurant Search and Question Workspace" class="bg-white border border-card-border rounded-2xl p-5 md:p-7 shadow-saas flex flex-col gap-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Searchable Restaurant Dropdown -->
+        <div class="flex flex-col gap-1.5 relative" id="dropdown-wrapper">
+          <label for="restaurant-dropdown-btn" class="font-body text-xs font-semibold uppercase tracking-wider text-slate-text">
+            Target Restaurant
+          </label>
+          <button id="restaurant-dropdown-btn" type="button" aria-haspopup="listbox" aria-expanded="false" class="w-full flex items-center justify-between gap-2 rounded-xl border border-card-border bg-canvas px-4 py-2.5 text-left font-body text-sm text-navy hover:border-slate-400 focus:border-zomato focus:ring-2 focus:ring-zomato/20 focus:outline-none transition-all cursor-pointer">
+            <span id="selected-restaurant-label" class="truncate font-medium">Mane Thindi — Banashankari (3.7/5, 52 reviews)</span>
+            <span class="material-symbols-outlined text-slate-text text-base shrink-0" aria-hidden="true">expand_more</span>
+          </button>
+
+          <div id="restaurant-dropdown-menu" role="listbox" class="hidden absolute left-0 right-0 top-full mt-1.5 z-30 bg-white border border-card-border rounded-xl shadow-saas-hover p-2 flex flex-col gap-1.5">
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined absolute left-3 text-slate-400 text-sm pointer-events-none" aria-hidden="true">search</span>
+              <input id="dropdown-filter-input" type="text" placeholder="Search 12,137 restaurants by name or location..." class="w-full rounded-lg border border-card-border bg-canvas pl-9 pr-3 py-2 font-body text-xs text-navy placeholder:text-slate-400 focus:border-zomato focus:ring-2 focus:ring-zomato/20 focus:outline-none">
+            </div>
+            <div id="dropdown-options" class="flex flex-col gap-0.5 max-h-56 overflow-y-auto">
+              <button type="button" class="w-full text-left px-3 py-2 rounded-lg font-body text-xs bg-coral-tint text-zomato-dark font-semibold cursor-pointer">
+                Mane Thindi — Banashankari (3.7/5, 52 reviews)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Restaurant Name Input -->
+        <label class="flex flex-col gap-1.5">
+          <span class="font-body text-xs font-semibold uppercase tracking-wider text-slate-text">Custom Search (Fuzzy / Branch Auto-Detect)</span>
+          <input id="custom-restaurant-input" type="text" placeholder="Or type any restaurant name (e.g., Jalsa, Five Star Chicken)..." class="w-full rounded-xl border border-card-border bg-canvas px-4 py-2.5 font-body text-sm text-navy placeholder:text-slate-400 focus:border-zomato focus:ring-2 focus:ring-zomato/20 focus:outline-none transition-all">
+        </label>
+      </div>
+
+      <!-- Question Search Bar + Primary CTA -->
+      <form id="analyze-form" class="flex flex-col sm:flex-row items-stretch sm:items-end gap-3">
+        <label class="flex-1 flex flex-col gap-1.5">
+          <span class="font-body text-xs font-semibold uppercase tracking-wider text-slate-text">Ask a Review Question</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-4 text-slate-400 text-lg pointer-events-none">search</span>
+            <input id="question-input" type="text" value="What are customers complaining about?" placeholder="Ask about food quality, staff behaviour, hygiene, ambience, or improvements..." class="w-full rounded-xl border border-card-border bg-white pl-11 pr-4 py-3 font-body text-sm text-navy placeholder:text-slate-400 focus:border-zomato focus:ring-2 focus:ring-zomato/20 focus:outline-none transition-all">
+          </div>
+        </label>
+
+        <button id="analyze-btn" type="submit" class="saas-btn inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-zomato to-coral-orange text-white font-body text-sm font-semibold cursor-pointer shrink-0">
+          <span class="material-symbols-outlined text-base" aria-hidden="true">auto_awesome</span>
+          <span>Analyze Reviews</span>
+        </button>
+      </form>
+
+      <!-- Example Prompt Chips -->
+      <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-slate-100" role="group" aria-label="Example Questions">
+        <span class="font-body text-xs font-semibold text-slate-text mr-1">Example prompts:</span>
+        <button type="button" data-question="What are customers complaining about?" class="prompt-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-coral-tint border border-rose-200 text-zomato-dark font-body text-xs font-semibold cursor-pointer">
+          <span class="material-symbols-outlined text-xs text-zomato" aria-hidden="true">chat_bubble_outline</span>
+          <span>What are customers complaining about?</span>
+        </button>
+        <button type="button" data-question="What do customers like most?" class="prompt-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-canvas border border-card-border text-navy hover:border-zomato hover:bg-coral-tint hover:text-zomato-dark font-body text-xs font-semibold cursor-pointer">
+          <span class="material-symbols-outlined text-xs text-coral-orange" aria-hidden="true">thumb_up</span>
+          <span>What do customers like most?</span>
+        </button>
+        <button type="button" data-question="How is the food quality and taste?" class="prompt-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-canvas border border-card-border text-navy hover:border-zomato hover:bg-coral-tint hover:text-zomato-dark font-body text-xs font-semibold cursor-pointer">
+          <span class="material-symbols-outlined text-xs text-coral-orange" aria-hidden="true">restaurant</span>
+          <span>How is the food quality and taste?</span>
+        </button>
+        <button type="button" data-question="What improvements should this restaurant consider?" class="prompt-chip inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-canvas border border-card-border text-navy hover:border-zomato hover:bg-coral-tint hover:text-zomato-dark font-body text-xs font-semibold cursor-pointer">
+          <span class="material-symbols-outlined text-xs text-coral-orange" aria-hidden="true">lightbulb</span>
+          <span>What improvements should this restaurant consider?</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- LIVE STATUS BANNER (Loading / Retryable Error / No Reviews / Branch Disambiguation) -->
+    <section id="live-status-banner" class="hidden" aria-live="polite"></section>
+
+    <!-- ACTIVE RESTAURANT KPI BAR -->
+    <section id="context-strip" aria-label="Active Restaurant Context" class="bg-white border border-card-border rounded-2xl px-5 py-4 shadow-saas flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <div class="flex items-center gap-3">
+          <span class="w-2.5 h-2.5 rounded-full bg-positive shrink-0" aria-hidden="true"></span>
+          <div class="flex flex-col">
+            <span class="font-body text-[11px] font-semibold uppercase tracking-wider text-slate-400">Restaurant</span>
+            <span id="ctx-name" class="font-headline text-base font-bold text-navy">Mane Thindi</span>
+          </div>
+        </div>
+        <div class="h-7 w-px bg-card-border hidden sm:block" aria-hidden="true"></div>
+        <div class="flex flex-col">
+          <span class="font-body text-[11px] font-semibold uppercase tracking-wider text-slate-400">Location</span>
+          <span id="ctx-location" class="font-body text-sm font-semibold text-navy">Banashankari</span>
+        </div>
+        <div class="h-7 w-px bg-card-border hidden sm:block" aria-hidden="true"></div>
+        <div class="flex flex-col">
+          <span class="font-body text-[11px] font-semibold uppercase tracking-wider text-slate-400">Cuisines</span>
+          <span id="ctx-cuisines" class="font-body text-sm font-semibold text-navy">South Indian</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-navy text-white font-mono text-xs font-medium tabular-nums">
+          <span class="material-symbols-outlined text-sm text-amber-400" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span id="ctx-rating">3.7/5</span>
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-canvas border border-card-border text-navy font-mono text-xs font-medium tabular-nums">
+          <span class="material-symbols-outlined text-sm text-coral-orange" aria-hidden="true">reviews</span>
+          <span id="ctx-reviews-count">52 reviews</span>
+        </span>
+      </div>
+    </section>
+
+    <!-- 4. EXECUTIVE AI INSIGHTS CARDS -->
+    <section id="insights-section" aria-labelledby="insights-heading" class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="insights-heading" class="font-headline text-xl md:text-2xl font-bold text-navy">Executive AI Insights</h2>
+          <p id="active-question-quote" class="font-body text-sm text-slate-text">“What are customers complaining about?”</p>
+        </div>
+        <span role="status" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-positive-surface text-on-positive border border-positive-border font-body text-xs font-semibold">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">verified</span>
+          <span id="grounded-pill">Ready for Analysis</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+        <!-- Summary Card -->
+        <article class="saas-card lg:col-span-3 bg-white border border-card-border rounded-2xl p-6 shadow-saas flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-lg bg-coral-tint text-zomato flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg" aria-hidden="true">summarize</span>
+              </span>
+              <h3 class="font-headline text-base font-bold text-navy">Executive Summary</h3>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-text font-mono text-[11px]">RAG Grounded</span>
+          </header>
+          <p id="insight-summary" class="font-body text-sm md:text-base text-navy leading-relaxed">
+            Select a restaurant and click “Analyze Reviews” to generate live evidence-based insights from ChromaDB and Groq.
+          </p>
+        </article>
+
+        <!-- Key Positives -->
+        <article class="saas-card h-full bg-white border border-card-border border-t-4 border-t-positive rounded-2xl p-5 shadow-saas flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-positive text-lg" aria-hidden="true">check_circle</span>
+              <h3 class="font-headline text-base font-bold text-navy">Key Positives</h3>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-positive-surface text-on-positive font-body text-[11px] font-semibold">Strengths</span>
+          </header>
+          <div id="insight-positive" class="font-body text-sm text-slate-text">
+            <p>Positive highlights supported by retrieved reviews will appear here.</p>
+          </div>
+        </article>
+
+        <!-- Pain Points -->
+        <article class="saas-card h-full bg-white border border-card-border border-t-4 border-t-negative rounded-2xl p-5 shadow-saas flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-negative text-lg" aria-hidden="true">error_outline</span>
+              <h3 class="font-headline text-base font-bold text-navy">Pain Points</h3>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-negative-surface text-on-negative font-body text-[11px] font-semibold">Complaints</span>
+          </header>
+          <div id="insight-negative" class="font-body text-sm text-slate-text">
+            <p>Recurring complaints supported by retrieved reviews will appear here.</p>
+          </div>
+        </article>
+
+        <!-- Actionable Recommendations -->
+        <article class="saas-card h-full bg-white border border-card-border border-t-4 border-t-improvement rounded-2xl p-5 shadow-saas flex flex-col gap-3">
+          <header class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-improvement text-lg" aria-hidden="true">tips_and_updates</span>
+              <h3 class="font-headline text-base font-bold text-navy">Actionable Recommendations</h3>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-improvement-surface text-on-improvement font-body text-[11px] font-semibold">Next Steps</span>
+          </header>
+          <div id="insight-improvements" class="font-body text-sm text-slate-text">
+            <p>Actionable improvements derived from customer complaints will appear here.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. SUPPORTING REVIEW EVIDENCE CARDS -->
+    <section id="evidence-section" aria-labelledby="evidence-heading" class="hidden flex-col gap-4">
+      <div>
+        <h2 id="evidence-heading" class="font-headline text-xl font-bold text-navy">Supporting Review Evidence Cards</h2>
+        <p class="font-body text-sm text-slate-text">Original customer reviews retrieved from ChromaDB · Strictly isolated per restaurant</p>
+      </div>
+      <div id="evidence-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch"></div>
+    </section>
+
+  </main>
+
+  <!-- 6. FOOTER -->
+  <footer class="border-t border-navy-border bg-navy text-slate-300 py-6 px-4 mt-auto">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="font-body text-xs text-slate-300 text-pretty">
+        This application uses a publicly available Zomato restaurant dataset sourced from Hugging Face. ReviewIntel is an independent academic project and is not affiliated with or endorsed by Zomato.
+      </p>
+    </div>
+  </footer>
 
   <script>
     (function () {
+      const API_BASE = window.location.protocol === 'file:' ? 'http://127.0.0.1:8000' : '';
+
       const dropdownBtn = document.getElementById('restaurant-dropdown-btn');
       const dropdownMenu = document.getElementById('restaurant-dropdown-menu');
       const filterInput = document.getElementById('dropdown-filter-input');
@@ -409,10 +415,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const selectedLabel = document.getElementById('selected-restaurant-label');
       const customInput = document.getElementById('custom-restaurant-input');
       const questionInput = document.getElementById('question-input');
-      const examplePills = document.querySelectorAll('.example-pill');
+      const examplePills = document.querySelectorAll('.prompt-chip');
       const analyzeForm = document.getElementById('analyze-form');
       const analyzeBtn = document.getElementById('analyze-btn');
 
+      const connectionDot = document.getElementById('connection-dot');
+      const connectionText = document.getElementById('connection-text');
       const liveBanner = document.getElementById('live-status-banner');
       const contextStrip = document.getElementById('context-strip');
       const insightsSection = document.getElementById('insights-section');
@@ -432,6 +440,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const insightNegative = document.getElementById('insight-negative');
       const insightImprovements = document.getElementById('insight-improvements');
 
+      let lastQuestion = 'What are customers complaining about?';
       let selectedRestaurant = {
         restaurant_id: 'mane-thindi-936e464515',
         name: 'Mane Thindi',
@@ -449,11 +458,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       function renderBulletOrParagraph(container, items, fallbackText) {
         if (!items || items.length === 0) {
-          container.innerHTML = '<p class="font-body text-body-md">' + escapeHtml(fallbackText) + '</p>';
+          container.innerHTML = '<p class="font-body text-sm">' + escapeHtml(fallbackText) + '</p>';
           return;
         }
         const ul = document.createElement('ul');
-        ul.className = 'flex flex-col gap-2 list-disc pl-5 font-body text-body-md';
+        ul.className = 'flex flex-col gap-2 list-disc pl-5 font-body text-sm text-navy';
         items.forEach(function (item) {
           const li = document.createElement('li');
           li.textContent = item;
@@ -466,10 +475,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       function showLoadingState() {
         liveBanner.classList.remove('hidden');
         liveBanner.innerHTML =
-          '<div class="bg-light-surface-container-lowest border border-warm-stone rounded-lg p-5 flex flex-col gap-3">' +
+          '<div class="bg-white border border-card-border rounded-2xl p-5 shadow-saas flex flex-col gap-3">' +
           '  <div class="flex items-center gap-2.5">' +
-          '    <span class="material-symbols-outlined text-terracotta text-title-md spinner-rotate" aria-hidden="true">progress_activity</span>' +
-          '    <span class="font-label text-label-md text-charcoal">Retrieving reviews and generating evidence-based insights...</span>' +
+          '    <span class="material-symbols-outlined text-zomato text-lg spinner-rotate" aria-hidden="true">progress_activity</span>' +
+          '    <span class="font-body text-sm font-semibold text-navy">Retrieving reviews and generating evidence-based insights...</span>' +
           '  </div>' +
           '  <div class="flex flex-col gap-2">' +
           '    <div class="h-3.5 w-3/4 rounded-sm skeleton-shimmer"></div>' +
@@ -479,23 +488,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           '</div>';
       }
 
-      function showBanner(type, title, bodyHtml) {
+      function showBanner(type, title, bodyHtml, withRetry) {
         liveBanner.classList.remove('hidden');
         const styles = type === 'error'
-          ? 'bg-negative-surface border-negative-border text-on-negative-surface'
+          ? 'bg-negative-surface border-negative-border text-on-negative'
           : type === 'warning'
-            ? 'bg-warning-surface border-warning-border text-on-warning-surface'
-            : 'bg-light-surface-container-low border-warm-stone text-charcoal';
+            ? 'bg-warning-surface border-warning-border text-on-warning'
+            : 'bg-white border-card-border text-navy';
         const icon = type === 'error' ? 'error_outline' : type === 'warning' ? 'warning_amber' : 'inbox';
+        const retryMarkup = withRetry
+          ? '<div class="pt-2"><button id="retry-analyze-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy text-white text-xs font-semibold hover:bg-navy-soft cursor-pointer"><span class="material-symbols-outlined text-sm">refresh</span><span>Retry Request</span></button></div>'
+          : '';
 
         liveBanner.innerHTML =
-          '<div class="border rounded-lg p-5 flex flex-col gap-2 ' + styles + '">' +
+          '<div class="border rounded-2xl p-5 shadow-saas flex flex-col gap-2 ' + styles + '">' +
           '  <div class="flex items-center gap-2">' +
-          '    <span class="material-symbols-outlined text-title-md" aria-hidden="true">' + icon + '</span>' +
-          '    <span class="font-title text-title-md">' + escapeHtml(title) + '</span>' +
+          '    <span class="material-symbols-outlined text-lg" aria-hidden="true">' + icon + '</span>' +
+          '    <span class="font-headline text-base font-bold">' + escapeHtml(title) + '</span>' +
           '  </div>' +
-          '  <div class="font-body text-body-md">' + bodyHtml + '</div>' +
+          '  <div class="font-body text-sm">' + bodyHtml + '</div>' +
+          retryMarkup +
           '</div>';
+
+        const retryBtn = document.getElementById('retry-analyze-btn');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', function () {
+            runAnalysis(lastQuestion);
+          });
+        }
       }
 
       function hideBanner() {
@@ -507,34 +527,36 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         evidenceGrid.innerHTML = '';
         if (!reviews || reviews.length === 0) {
           evidenceSection.classList.add('hidden');
+          evidenceSection.classList.remove('flex');
           return;
         }
         evidenceSection.classList.remove('hidden');
+        evidenceSection.classList.add('flex');
         reviews.forEach(function (rev, idx) {
           const isHigh = rev.review_rating !== null && rev.review_rating >= 4.0;
           const badgeClass = isHigh
-            ? 'bg-positive-surface text-on-positive-surface border-positive-border'
-            : 'bg-negative-surface text-on-negative-surface border-negative-border';
+            ? 'bg-positive-surface text-on-positive border-positive-border'
+            : 'bg-negative-surface text-on-negative border-negative-border';
           const simBadge = rev.similarity_score !== null && rev.similarity_score !== undefined
-            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container-low border border-warm-stone font-mono text-mono-sm text-charcoal tabular-nums">Similarity: ' + Number(rev.similarity_score).toFixed(2) + '</span>'
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-canvas border border-card-border font-mono text-[11px] text-navy tabular-nums">Similarity: ' + Number(rev.similarity_score).toFixed(2) + '</span>'
             : '';
 
           const card = document.createElement('article');
-          card.className = 'h-full bg-light-surface-container-lowest border border-warm-stone rounded-lg p-5 flex flex-col justify-between gap-4 shadow-sm';
+          card.className = 'saas-card h-full bg-white border border-card-border rounded-2xl p-5 shadow-saas flex flex-col justify-between gap-4';
           card.innerHTML =
             '<div class="flex flex-col gap-3">' +
             '  <header class="flex flex-wrap items-center justify-between gap-2">' +
             '    <div class="flex items-center gap-2">' +
-            '      <h3 class="font-title text-title-md text-charcoal">Review ' + (idx + 1) + '</h3>' +
-            '      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm border font-mono text-mono-sm tabular-nums ' + badgeClass + '">' + escapeHtml(rev.review_rating_str || 'Unrated') + '</span>' +
-            '      <span class="font-body text-body-sm text-muted-slate">' + escapeHtml(rev.location || '') + '</span>' +
+            '      <h3 class="font-headline text-sm font-bold text-navy">Review ' + (idx + 1) + '</h3>' +
+            '      <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border font-mono text-[11px] tabular-nums ' + badgeClass + '">' + escapeHtml(rev.review_rating_str || 'Unrated') + '</span>' +
+            '      <span class="font-body text-xs text-slate-text">' + escapeHtml(rev.location || '') + '</span>' +
             '    </div>' +
             simBadge +
             '  </header>' +
-            '  <p class="font-body text-body-md text-charcoal leading-relaxed text-pretty">“' + escapeHtml(rev.review_text) + '”</p>' +
+            '  <p class="font-body text-sm text-navy leading-relaxed text-pretty">“' + escapeHtml(rev.review_text) + '”</p>' +
             '</div>' +
-            '<footer class="pt-3 border-t border-warm-stone">' +
-            '  <span class="font-body text-body-sm text-muted-slate">' + escapeHtml(rev.restaurant_name) + ' · ' + escapeHtml(rev.cuisines) + ' · Aggregate Rating: ' + escapeHtml(rev.aggregate_rate) + '</span>' +
+            '<footer class="pt-3 border-t border-slate-100">' +
+            '  <span class="font-body text-xs text-slate-400">' + escapeHtml(rev.restaurant_name) + ' · ' + escapeHtml(rev.cuisines) + ' · Aggregate Rating: ' + escapeHtml(rev.aggregate_rate) + '</span>' +
             '</footer>';
           evidenceGrid.appendChild(card);
         });
@@ -556,8 +578,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const btn = document.createElement('button');
           btn.type = 'button';
           const isSelected = selectedRestaurant && selectedRestaurant.restaurant_id === r.restaurant_id;
-          btn.className = 'dropdown-option w-full text-left px-3 py-2 rounded-sm font-body text-body-sm cursor-pointer ' +
-            (isSelected ? 'bg-terracotta-tint text-on-terracotta-tint font-medium' : 'text-charcoal hover:bg-light-surface-container-low');
+          btn.className = 'dropdown-option w-full text-left px-3 py-2 rounded-lg font-body text-xs cursor-pointer ' +
+            (isSelected ? 'bg-coral-tint text-zomato-dark font-semibold' : 'text-navy hover:bg-canvas');
           btn.textContent = r.name + ' — ' + r.location + ' (' + r.aggregate_rate + ', ' + r.review_count + ' reviews)';
           btn.addEventListener('click', function () {
             selectedRestaurant = r;
@@ -571,19 +593,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      async function checkHealthAndLoad() {
+        try {
+          const res = await fetch(API_BASE + '/api/health');
+          if (res.ok) {
+            connectionDot.className = 'w-2 h-2 rounded-full bg-positive';
+            connectionText.textContent = 'Backend Connected · RAG Ready';
+          }
+        } catch (err) {
+          connectionDot.className = 'w-2 h-2 rounded-full bg-negative';
+          connectionText.textContent = 'Backend Unreachable';
+        }
+        await loadRestaurants('');
+      }
+
       async function loadRestaurants(query) {
         try {
-          const url = '/api/restaurants?limit=60' + (query ? '&q=' + encodeURIComponent(query) : '');
+          const url = API_BASE + '/api/restaurants?limit=60' + (query ? '&q=' + encodeURIComponent(query) : '');
           const res = await fetch(url);
           if (!res.ok) return;
           const data = await res.json();
           populateDropdown(data.restaurants || []);
         } catch (err) {
-          // Keep existing fallback option
+          // Handled by connection pill and retry banner
         }
       }
 
       async function runAnalysis(question) {
+        lastQuestion = question;
         const customName = (customInput.value || '').trim();
         const payload = {
           question: question,
@@ -596,11 +633,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         showLoadingState();
 
         try {
-          const res = await fetch('/api/analyze', {
+          const res = await fetch(API_BASE + '/api/analyze', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
           });
+          if (!res.ok) {
+            throw new Error('Server returned HTTP ' + res.status);
+          }
           const data = await res.json();
 
           if (data.restaurant) {
@@ -621,16 +661,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           } else if (data.status === 'NO_REVIEWS') {
             insightsSection.classList.add('hidden');
             renderEvidenceCards([]);
-            showBanner('info', 'No reviews available.', escapeHtml('This restaurant has 0 reviews in the dataset. Insights are never fabricated.'));
+            showBanner('info', 'No reviews available.', escapeHtml('This restaurant has 0 reviews in the dataset. Insights are never fabricated.'), false);
           } else if (data.status === 'AMBIGUOUS') {
             insightsSection.classList.add('hidden');
             renderEvidenceCards([]);
             const branchList = (data.candidates || []).slice(0, 8).map(function (c) {
-              return '<li><button type="button" class="underline font-medium text-left branch-pick" data-id="' + escapeHtml(c.restaurant_id) + '">' +
+              return '<li><button type="button" class="underline font-semibold text-left branch-pick cursor-pointer" data-id="' + escapeHtml(c.restaurant_id) + '">' +
                 escapeHtml(c.name + ' — ' + c.location + ' (' + c.aggregate_rate + ', ' + c.review_count + ' reviews)') +
                 '</button></li>';
             }).join('');
-            showBanner('warning', data.message || 'Multiple branches found', '<ul class="list-disc pl-5 mt-1 flex flex-col gap-1">' + branchList + '</ul>');
+            showBanner('warning', data.message || 'Multiple branches found', '<ul class="list-disc pl-5 mt-1 flex flex-col gap-1">' + branchList + '</ul>', false);
             liveBanner.querySelectorAll('.branch-pick').forEach(function (btn) {
               btn.addEventListener('click', function () {
                 const picked = (data.candidates || []).find(function (c) { return c.restaurant_id === btn.getAttribute('data-id'); });
@@ -644,17 +684,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             });
           } else if (data.status === 'LLM_ERROR') {
             insightsSection.classList.add('hidden');
-            showBanner('error', 'Groq Generation Notice', escapeHtml(data.message || 'Unable to generate AI summary.'));
+            showBanner('error', 'Groq Generation Notice', escapeHtml(data.message || 'Unable to generate AI summary.'), true);
             renderEvidenceCards(data.evidence_reviews || []);
           } else {
             insightsSection.classList.add('hidden');
             renderEvidenceCards([]);
-            showBanner('warning', 'Notice', escapeHtml(data.message || data.answer || 'Unable to process request.'));
+            showBanner('warning', 'Notice', escapeHtml(data.message || data.answer || 'Unable to process request.'), false);
           }
         } catch (err) {
           insightsSection.classList.add('hidden');
           renderEvidenceCards([]);
-          showBanner('error', 'Connection Error', 'Failed to reach the ReviewIntel backend server.');
+          showBanner(
+            'error',
+            'Connection Error (Failed to fetch)',
+            'Could not reach the ReviewIntel backend server. Ensure the server is running and click Retry.',
+            true
+          );
         } finally {
           analyzeBtn.disabled = false;
         }
@@ -704,7 +749,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
-      loadRestaurants('');
+      checkHealthAndLoad();
     })();
   </script>
 </body></html>
