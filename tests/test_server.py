@@ -79,11 +79,12 @@ def test_server_end_to_end_routes() -> None:
     assert "ReviewIntel" in home.text
     assert "/api/analyze" in home.text
 
-    # 2. Health check
+    # 2. Health check (embedder should still be lazy/unloaded before first analyze query)
     health = client.get("/api/health")
     assert health.status_code == 200
     assert health.json()["status"] == "ok"
     assert health.json()["restaurants_loaded"] > 0
+    assert health.json()["embedder_loaded"] is False
 
     # 3. Restaurant search endpoint
     rests = client.get("/api/restaurants?q=mane+thindi")

@@ -24,15 +24,32 @@ DEFAULT_COLLECTION_NAME = "zomato_reviews"
 
 
 class FastEmbedChromaFunction(EmbeddingFunction[Documents]):
-    """ChromaDB-compatible embedding function backed by FastEmbed (CPU/ONNX)."""
+    """ChromaDB-compatible embedding function backed by FastEmbed (lazy-loaded on CPU/ONNX)."""
 
     def __init__(self, model_name: str = DEFAULT_MODEL_NAME) -> None:
         self.model_name = model_name
-        self._model = TextEmbedding(model_name=model_name, threads=os.cpu_count())
+        self._model: TextEmbedding | None = None
+
+    def get_model(self) -> TextEmbedding:
+        """Lazily load the FastEmbed ONNX model on first use to speed startup and save RAM."""
+        if self._model is None:
+            threads_raw = os.getenv("FASTEMBED_THREADS", "2")
+            try:
+                threads = max(1, int(threads_raw))
+            except ValueError:
+                threads = 2
+            logger.info("Lazy-loading FastEmbed model '%s' (threads=%d)...", self.model_name, threads)
+            self._model = TextEmbedding(model_name=self.model_name, threads=threads)
+        return self._model
+
+    @property
+    def is_loaded(self) -> bool:
+        return self._model is not None
 
     def __call__(self, input: Documents) -> Embeddings:
         texts = list(input)
-        return [vec.tolist() for vec in self._model.embed(texts)]
+        model = self.get_model()
+        return [vec.tolist() for vec in model.embed(texts)]
 
     @staticmethod
     def name() -> str:
@@ -98,7 +115,7 @@ def build_chroma_index(
         nonlocal total_indexed
         if not ids_batch:
             return
-        embeddings = [vec.tolist() for vec in embedder._model.embed(docs_batch, batch_size=256)]
+        embeddings = [vec.tolist() for vec in embedder.get_model().embed(docs_batch, batch_size=256)]
         collection.upsert(
             ids=ids_batch,
             documents=docs_batch,
@@ -164,7 +181,7 @@ def query_chroma(
     client = chromadb.PersistentClient(path=str(chroma_dir))
     collection = client.get_collection(name=collection_name, embedding_function=embedder)
 
-    query_embedding = [vec.tolist() for vec in embedder._model.embed([query_text])][0]
+    query_embedding = [vec.tolist() for vec in embedder.get_model().embed([query_text])][0]
     results = collection.query(
         query_embeddings=[query_embedding],
         n_results=n_results,

@@ -104,6 +104,7 @@ def create_app(
                 "status": "ok",
                 "restaurants_loaded": pipe.resolver.total_restaurants,
                 "indexed_chunks": pipe.retriever.indexed_count,
+                "embedder_loaded": pipe.retriever.is_embedder_loaded,
                 "model": pipe.generator.model,
             }
         )

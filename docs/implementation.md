@@ -235,22 +235,24 @@ Verify end-to-end correctness, restaurant isolation, groundedness, and guardrail
 ## Phase 9: Deployment on Render
 
 ### Goal
-Deploy ReviewIntel to **Render's Free Tier** with a publicly accessible URL while staying within Render's memory, storage, and build limits.
+Deploy ReviewIntel to **Render's Free Tier** (`512 MB` RAM) with a publicly accessible URL using the prebuilt `data/Chroma/` index, lazy-loaded FastEmbed model, and `src/server.py`.
 
 ### Task
-1. **Prepare for Render Free Tier:**
-   - Ensure `data/zomato.csv` (`574 MB`) is **excluded** from deployment (add `data/zomato.csv` to `.gitignore` / `.renderignore` so only `chroma_db/` and `restaurant_index.json` are deployed).
-   - Verify `requirements.txt` uses lightweight dependencies (e.g., avoid full CUDA PyTorch; use ChromaDB's ONNX embedder or CPU-only wheels) so peak RAM stays comfortably below **512 MB**.
-   - Create a `render.yaml` or configure a Render Web Service with:
+1. **Prepare for Render Free Tier (`512 MB` RAM):**
+   - Exclude `data/zomato.csv`, `data/processed/review_chunks.jsonl`, and `data/processed/reviews.csv` via `.gitignore` so only `data/Chroma/` and `data/processed/restaurant_index.json` are deployed.
+   - Load `FastEmbedChromaFunction` (`BAAI/bge-small-en-v1.5`) **lazily** on the first embedding request (with `FASTEMBED_THREADS=2`) so `uvicorn` binds to `0.0.0.0:$PORT` immediately.
+   - Never rebuild or regenerate `data/Chroma/` during startup or deployment.
+   - Add `render.yaml` configured with:
      - **Build Command:** `pip install -r requirements.txt`
-     - **Start Command:** `streamlit run src/app.py --server.port $PORT --server.address 0.0.0.0`
-2. Push the repository to **GitHub**.
-3. Connect the GitHub repository to **Render** (Free Plan), add `GROQ_API_KEY` in Render's **Environment Variables** dashboard, and trigger deployment.
+     - **Start Command:** `uvicorn src.server:app --host 0.0.0.0 --port $PORT`
+     - **Environment Variables:** `PYTHON_VERSION=3.11.9`, `GROQ_API_KEY` (set in Render Dashboard), `GROQ_MODEL=openai/gpt-oss-20b`, `FASTEMBED_THREADS=2`, `ANONYMIZED_TELEMETRY=False`.
+2. Push the repository to **GitHub** (`main`).
+3. Connect the GitHub repository to **Render** (Free Plan), add `GROQ_API_KEY` in Render's **Environment Variables** dashboard, and deploy.
 4. Test the live Render URL:
-   - Verify cold-start loading completes within memory limits.
+   - Verify `/api/health` and `/` respond immediately.
    - Test `Mane Thindi`, a zero-review restaurant, an off-topic question, and verify Review Evidence Cards render properly.
 
 ### Exit Criteria
-- Application builds and starts cleanly on Render Free Tier without OOM (`512 MB`) errors.
+- Application builds and starts cleanly on Render Free Tier within the `512 MB` RAM limit.
 - Public Render URL is accessible and responds to natural-language queries using `GROQ_API_KEY`.
 - All core features and guardrails work on the live deployed app.

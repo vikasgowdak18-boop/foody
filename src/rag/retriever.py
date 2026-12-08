@@ -69,6 +69,10 @@ class ReviewRetriever:
     def indexed_count(self) -> int:
         return self._collection.count()
 
+    @property
+    def is_embedder_loaded(self) -> bool:
+        return self._embedder.is_loaded
+
     @staticmethod
     def _build_where(
         restaurant_id: str,
@@ -134,7 +138,7 @@ class ReviewRetriever:
         max_rating: float | None = None,
     ) -> RetrievalResponse:
         """Retrieve top-K reviews for restaurant_id with similarity scores and status."""
-        query_vec = [vec.tolist() for vec in self._embedder._model.embed([query])][0]
+        query_vec = [vec.tolist() for vec in self._embedder.get_model().embed([query])][0]
         fetch_k = max(n_results * 2, n_results)
 
         where_filter = self._build_where(restaurant_id, min_rating=min_rating, max_rating=max_rating)
